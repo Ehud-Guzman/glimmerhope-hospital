@@ -52,13 +52,7 @@ export default function MobileMenu({ enabledFeatures, activeTier, closeMenu }) {
               {enabledFeatures.appointments === "full" ? "Book Appointment" : "Request Appointment"}
             </Link>
           )}
-          <Link
-            to="/emergency"
-            className="block bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold py-2 px-4 rounded-lg text-center animate-pulse"
-            onClick={closeMenu}
-          >
-            Emergency
-          </Link>
+         
         </li>
       </ul>
     </div>

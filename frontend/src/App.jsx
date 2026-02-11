@@ -23,7 +23,7 @@ import Oncology from "./pages/departments/Oncology";
 import Emergency from "./pages/departments/Emergency";
 import EmergencyP from "./pages/EmergencyP";
 import BookAppointment from "./pages/book/BookAppointment";
-import AdminDashboard from "./pages/admin/AdminDashboard";
+//import AdminDashboard from "./pages/admin/AdminDashboard";
 
 // Features and config
 import features from "../features.json";
@@ -39,7 +39,7 @@ export default function App() {
   };
 
   // Admin check
-  const isAdmin = ACTIVE_TIER === "admin";
+  //const isAdmin = ACTIVE_TIER === "admin";
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -94,14 +94,14 @@ export default function App() {
           {/* Contact page */}
           {hasFeature("contact") && <Route path="/contact" element={<Contact />} />}
 
-          {/* Emergency page */}
-          {hasFeature("emergency") && <Route path="/emergency" element={<EmergencyP />} />}
+          {/* Emergency page */ }
+          {hasFeature("emergency") && <Route path="/emergency" element={<EmergencyP />} />} 
 
           {/* Book Appointment page */}
           {hasFeature("appointments") && <Route path="/book" element={<BookAppointment />} />}
 
           {/* Admin dashboard */}
-          {isAdmin && <Route path="/admin" element={<AdminDashboard />} />}
+         {/* {isAdmin && <Route path="/admin" element={<AdminDashboard />} />} */}
         </Routes>
       </main>
 

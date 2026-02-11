@@ -56,13 +56,7 @@ export default function DesktopMenu({ enabledFeatures, activeTier }) {
             {enabledFeatures.appointments === "full" ? "Book Appointment" : "Request Appointment"}
           </Link>
         )}
-        <Link
-          to="/emergency"
-          className="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold py-2 px-4 rounded-lg transition-all duration-300 flex items-center shadow-md hover:shadow-lg animate-pulse"
-        >
-          <AlertTriangle className="h-4 w-4 mr-1" />
-          Emergency
-        </Link>
+    
       </div>
     </div>
   );
