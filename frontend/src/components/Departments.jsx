@@ -119,9 +119,7 @@ export default function DepartmentsSection() {
             </svg>
           </Link>
           
-          <p className="text-sm text-gray-500 mt-4">
-            Joint Commission International Accredited
-          </p>
+        
         </div>
       </div>
     </section>

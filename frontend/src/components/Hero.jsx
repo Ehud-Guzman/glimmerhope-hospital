@@ -9,10 +9,7 @@ export default function Hero() {
         
         {/* Left: Text */}
         <div>
-          {/* Trust badge */}
-          <div className="inline-flex items-center gap-2 bg-teal-100 px-4 py-2 rounded-full mb-6">
-            <span className="text-xs font-semibold text-teal-800">JOINT COMMISSION ACCREDITED</span>
-          </div>
+        
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
             Trusted Healthcare for Every{" "}
