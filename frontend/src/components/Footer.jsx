@@ -215,7 +215,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 mt-12">
         <div className="border-t border-gray-800 pt-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-4 text-xs">
-            <span className="text-gray-500">Accredited by:</span>
+            
            
             <span className="w-1 h-1 bg-gray-700 rounded-full"></span>
             <span className="text-gray-400">Kenya Medical Practitioners Board</span>
