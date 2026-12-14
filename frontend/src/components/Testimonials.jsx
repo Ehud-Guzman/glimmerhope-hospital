@@ -74,7 +74,7 @@ export default function Testimonials() {
           </h2>
           <p className="section-lead">
             Most of our patients come from a neighbour&apos;s recommendation.
-            Here is what they say about their experience at Stirling.
+            Here is what they say about their experience at GoodHope.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">

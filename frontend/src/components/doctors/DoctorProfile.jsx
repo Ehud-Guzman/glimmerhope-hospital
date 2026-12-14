@@ -135,7 +135,7 @@ export default function DoctorProfile() {
                 {doctor.specialty}
               </p>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                {firstName} sees patients at Stirling Hospital in{" "}
+                {firstName} sees patients at GoodHope Hospital in{" "}
                 {doctor.department.toLowerCase()}. Consultations are unhurried,
                 explanations are clear, and every plan is discussed with you
                 before you leave.
@@ -323,7 +323,7 @@ export default function DoctorProfile() {
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
                       {doctor.name} is registered with the relevant Kenyan
-                      professional council and practises within Stirling
+                      professional council and practises within GoodHope
                       Hospital&apos;s clinical scope. Complex cases are discussed
                       with colleagues or referred appropriately.
                     </p>
@@ -359,7 +359,7 @@ export default function DoctorProfile() {
                     <div className="h-10 w-px bg-slate-200" />
                     <p className="text-sm text-slate-600">
                       Based on {doctor.reviewCount} patient reviews collected
-                      after visits at Stirling Hospital, Busia.
+                      after visits at GoodHope Hospital, Busia.
                     </p>
                   </div>
 

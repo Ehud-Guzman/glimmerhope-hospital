@@ -24,7 +24,7 @@ export default function AboutIntro() {
             a laboratory, dental care, physiotherapy and a pharmacy.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Today Stirling Hospital serves Busia Town, the wider county and
+            Today GoodHope Hospital serves Busia Town, the wider county and
             travellers crossing at the Busia and Malaba border points. In 2025
             we opened a <strong className="text-slate-900">specialist consultancy branch</strong> so
             that a consultant review no longer means a full day on the road to
@@ -47,7 +47,7 @@ export default function AboutIntro() {
               cannot do, and where to get the care you need.
             </p>
             <p className="mt-2 text-xs font-medium uppercase tracking-wide text-primary-700">
-              The Stirling care team
+              The GoodHope care team
             </p>
           </div>
         </div>
@@ -56,13 +56,13 @@ export default function AboutIntro() {
           <div className="grid gap-4 sm:grid-cols-2">
             <img
               src="/assets/images/patients.jpg"
-              alt="A Stirling clinician speaking with a patient"
+              alt="A GoodHope clinician speaking with a patient"
               className="h-56 w-full rounded-3xl object-cover shadow-card sm:h-72"
               loading="lazy"
             />
             <img
               src="/assets/images/pediatrics/checkup.jpg"
-              alt="Child wellness check at Stirling Hospital"
+              alt="Child wellness check at GoodHope Hospital"
               className="h-56 w-full rounded-3xl object-cover shadow-card sm:mt-10 sm:h-72"
               loading="lazy"
             />

@@ -15,7 +15,7 @@ export default function Sidebar({ active, setActive }) {
         </div>
         <div>
           <h1 className="text-lg font-semibold leading-tight text-gray-800 dark:text-gray-100">
-            Stirling Admin
+            GoodHope Admin
           </h1>
           <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
             Busia · Demo
@@ -51,7 +51,7 @@ export default function Sidebar({ active, setActive }) {
               Front desk
             </p>
             <p className="truncate text-xs text-gray-500 dark:text-gray-300">
-              info@stirlinghospital.co.ke
+              info@goodhopehospital.co.ke
             </p>
           </div>
         </div>

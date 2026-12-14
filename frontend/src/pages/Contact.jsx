@@ -76,7 +76,7 @@ export default function Contact() {
 
           <div className="overflow-hidden rounded-b-3xl border border-t-0 border-slate-200 bg-white shadow-sm">
             <iframe
-              title="Map showing Stirling Hospital in Busia Town, Kenya"
+              title="Map showing GoodHope Hospital in Busia Town, Kenya"
               src={site.mapEmbed}
               width="100%"
               height="360"

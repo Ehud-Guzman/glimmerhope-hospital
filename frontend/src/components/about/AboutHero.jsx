@@ -66,7 +66,7 @@ export default function AboutHero() {
           <div className="overflow-hidden rounded-[2rem] border-[6px] border-white bg-slate-200 shadow-glow">
             <img
               src="/assets/images/pediatrics/consultation.jpg"
-              alt="A Stirling Hospital clinician consulting with a patient in Busia"
+              alt="A GoodHope Hospital clinician consulting with a patient in Busia"
               className="h-72 w-full object-cover sm:h-96"
               loading="eager"
             />

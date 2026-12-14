@@ -1,9 +1,9 @@
-// Central brand + contact details for Stirling Hospital, Busia.
+// Central brand + contact details for GoodHope Hospital, Busia.
 // Update this file when the client supplies real phone numbers, email or socials.
 
 export const site = {
-  name: "Stirling Hospital",
-  shortName: "Stirling",
+  name: "GoodHope Hospital",
+  shortName: "GoodHope",
   descriptor: "Hospital & Specialist Consultancy",
   location: "Busia Town, Busia County",
   tagline: "Quality healthcare, closer to home.",
@@ -16,9 +16,9 @@ export const site = {
   emergencyHref: "tel:+254700123456",
   whatsappNumber: "254700123456",
   whatsappHref:
-    "https://wa.me/254700123456?text=Hello%20Stirling%20Hospital%2C%20I%27d%20like%20to%20make%20an%20enquiry.",
-  email: "info@stirlinghospital.co.ke",
-  consultancyEmail: "consultancy@stirlinghospital.co.ke",
+    "https://wa.me/254700123456?text=Hello%20GoodHope%20Hospital%2C%20I%27d%20like%20to%20make%20an%20enquiry.",
+  email: "info@goodhopehospital.co.ke",
+  consultancyEmail: "consultancy@goodhopehospital.co.ke",
 
   address: {
     line1: "Kisumu–Malaba Road, Busia Town",

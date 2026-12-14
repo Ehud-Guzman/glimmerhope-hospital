@@ -35,7 +35,7 @@ export default function ServiceDetail() {
         eyebrow={
           <>
             <Icon className="h-3.5 w-3.5" />
-            {service.badge || "Stirling service"}
+            {service.badge || "GoodHope service"}
           </>
         }
         title={service.name}
@@ -240,7 +240,7 @@ export default function ServiceDetail() {
                 <p className="text-sm font-bold">Our scope, clearly stated</p>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                Stirling is an outpatient-focused hospital. Complex surgery and
+                GoodHope is an outpatient-focused hospital. Complex surgery and
                 intensive care are referred to trusted county and national
                 facilities, with our team coordinating the handover.
               </p>

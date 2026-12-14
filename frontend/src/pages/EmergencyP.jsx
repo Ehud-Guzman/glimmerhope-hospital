@@ -106,7 +106,7 @@ export default function EmergencyP() {
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700"
             >
               <PhoneCall className="h-4 w-4" />
-              Alert Stirling
+              Alert GoodHope
             </a>
           </div>
 
@@ -203,7 +203,7 @@ export default function EmergencyP() {
           <div className="overflow-hidden rounded-[2rem] border border-slate-200 shadow-card">
             <img
               src="/assets/images/services/ambulance.jpg"
-              alt="Stirling Hospital ambulance team on standby"
+              alt="GoodHope Hospital ambulance team on standby"
               className="h-72 w-full object-cover sm:h-96"
               loading="lazy"
             />
@@ -226,7 +226,7 @@ export default function EmergencyP() {
 
             <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-sm leading-relaxed text-amber-900">
               <span className="font-semibold">Honest about our scope:</span>{" "}
-              Stirling does not perform major operations or run an intensive care
+              GoodHope does not perform major operations or run an intensive care
               unit. We stabilise, refer and follow up — and we say so clearly.
             </div>
 
@@ -296,7 +296,7 @@ export default function EmergencyP() {
                 {site.emergencyDisplay}
               </a>
               <p className="mt-1 text-xs text-slate-400">
-                Stirling Hospital · answered 24/7
+                GoodHope Hospital · answered 24/7
               </p>
 
               <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm">

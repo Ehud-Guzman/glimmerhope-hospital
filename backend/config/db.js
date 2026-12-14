@@ -5,13 +5,13 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const client = new MongoClient(process.env.MONGO_URI);
-const dbName = process.env.MONGODB_DB || "stirling-hospital";
+const dbName = process.env.MONGODB_DB || "goodhope-hospital";
 let db;
 
 export async function connectDB() {
   try {
     await client.connect();
-    // Stirling Hospital's application database
+    // GoodHope Hospital's application database
     db = client.db(dbName);
     console.log(`✅ MongoDB connected to ${dbName}`);
     return db;

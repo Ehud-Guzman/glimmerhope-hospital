@@ -43,7 +43,7 @@ export default function ConsultancyHighlight() {
         <div>
           <span className="eyebrow-light">
             <CalendarClock className="h-3.5 w-3.5 text-secondary-300" />
-            New branch · Stirling Specialist Consultancy
+            New branch · GoodHope Specialist Consultancy
           </span>
           <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
             A specialist opinion,
@@ -92,7 +92,7 @@ export default function ConsultancyHighlight() {
           <div className="overflow-hidden rounded-[2rem] border border-white/10 shadow-glow">
             <img
               src="/assets/images/doctors.jpg"
-              alt="Visiting specialist reviewing notes with a Stirling clinician"
+              alt="Visiting specialist reviewing notes with a GoodHope clinician"
               className="h-80 w-full object-cover sm:h-96"
               loading="lazy"
             />

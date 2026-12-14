@@ -7,7 +7,7 @@ export const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:8080"
 ).replace(/\/+$/, "");
 
-const DEMO_STORAGE_KEY = "stirling-demo-appointments";
+const DEMO_STORAGE_KEY = "goodhope-demo-appointments";
 
 export class ApiError extends Error {
   constructor(message, status) {

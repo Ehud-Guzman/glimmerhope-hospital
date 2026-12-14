@@ -3,7 +3,7 @@ import { HeartPulse } from "lucide-react";
 import { site } from "../data/site";
 
 /**
- * Stirling wordmark. `light` is used on dark backgrounds (footer / mobile menu).
+ * GoodHope wordmark. `light` is used on dark backgrounds (footer / mobile menu).
  * `compact` hides the descriptor line on tight layouts.
  */
 export default function Logo({ light = false, compact = false, onClick }) {
@@ -24,7 +24,7 @@ export default function Logo({ light = false, compact = false, onClick }) {
             light ? "text-white" : "text-slate-950"
           }`}
         >
-          Stirling
+          GoodHope
         </span>
         {!compact && (
           <span

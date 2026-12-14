@@ -10,7 +10,7 @@ const quickLinks = [
   { label: "Our services", to: "/services" },
   { label: "Specialist consultancy", to: "/consultancy" },
   { label: "Our team", to: "/doctors" },
-  { label: "About Stirling", to: "/about" },
+  { label: "About GoodHope", to: "/about" },
   { label: "Book an appointment", to: "/book" },
 ];
 

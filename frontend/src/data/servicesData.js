@@ -1,4 +1,4 @@
-// Stirling Hospital service catalogue — written for a Kenyan, Busia-based,
+// GoodHope Hospital service catalogue — written for a Kenyan, Busia-based,
 // outpatient-focused hospital. The same data powers the services grid,
 // navigation dropdown, booking form and each service detail page.
 import {
@@ -117,7 +117,7 @@ export const services = [
     description:
       "Our new consultancy branch brings visiting specialists to Busia for paediatric, obstetric, physician and surgical consultations.",
     overview:
-      "Stirling's new Specialist Consultancy branch means fewer trips to Kisumu, Eldoret or Nairobi for a specialist opinion. Visiting consultants run scheduled clinics at our Busia premises, review your records, and agree on a plan with you and your regular clinician. This is a consultation service — any procedure that needs hospital surgery is arranged through our referral partners.",
+      "GoodHope's new Specialist Consultancy branch means fewer trips to Kisumu, Eldoret or Nairobi for a specialist opinion. Visiting consultants run scheduled clinics at our Busia premises, review your records, and agree on a plan with you and your regular clinician. This is a consultation service — any procedure that needs hospital surgery is arranged through our referral partners.",
     image: "/assets/images/doctors.jpg",
     icon: Briefcase,
     badge: "New branch",
@@ -388,7 +388,7 @@ export const services = [
     ],
     faqs: [
       { q: "When should I call 999 instead?", a: "For life-threatening incidents such as major road crashes with multiple casualties, call Kenya's emergency numbers 999 or 112 first, then alert our team." },
-      { q: "Do you perform major surgery?", a: "No. Stirling is an outpatient-focused hospital. We stabilise patients and refer complex surgical or critical care cases to trusted facilities in Busia, Kakamega, Kisumu or Eldoret." },
+      { q: "Do you perform major surgery?", a: "No. GoodHope is an outpatient-focused hospital. We stabilise patients and refer complex surgical or critical care cases to trusted facilities in Busia, Kakamega, Kisumu or Eldoret." },
       { q: "Is the emergency department covered by insurance?", a: "We assist with SHA and private insurance claims where applicable. Emergency care is never delayed while cover is being confirmed." },
     ],
     testimonial: {

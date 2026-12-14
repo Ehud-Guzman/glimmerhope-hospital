@@ -1,7 +1,7 @@
 {
-  "name": "stirling-hospital-api",
+  "name": "goodhope-hospital-api",
   "version": "1.0.0",
-  "description": "API for Stirling Hospital, Busia",
+  "description": "API for GoodHope Hospital, Busia",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

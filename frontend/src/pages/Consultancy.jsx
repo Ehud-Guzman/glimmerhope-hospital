@@ -53,7 +53,7 @@ const steps = [
   {
     title: "Request a slot",
     description:
-      "Book online, call the consultancy line on WhatsApp, or ask your Stirling clinician to refer you.",
+      "Book online, call the consultancy line on WhatsApp, or ask your GoodHope clinician to refer you.",
   },
   {
     title: "Share your records",
@@ -92,7 +92,7 @@ export default function Consultancy() {
           </>
         }
         title="Specialist care, now available in Busia."
-        description="Stirling's new consultancy branch brings visiting specialists to Busia for scheduled clinics — so you can get a proper specialist opinion without travelling to Kisumu, Eldoret or Nairobi."
+        description="GoodHope's new consultancy branch brings visiting specialists to Busia for scheduled clinics — so you can get a proper specialist opinion without travelling to Kisumu, Eldoret or Nairobi."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
@@ -126,7 +126,7 @@ export default function Consultancy() {
             <div className="overflow-hidden rounded-[2rem] border border-slate-200 shadow-card">
               <img
                 src="/assets/images/doctors.jpg"
-                alt="Specialist reviewing patient records with a Stirling clinician"
+                alt="Specialist reviewing patient records with a GoodHope clinician"
                 className="h-80 w-full object-cover sm:h-96"
                 loading="lazy"
               />
@@ -185,7 +185,7 @@ export default function Consultancy() {
               <span className="font-semibold">Important:</span> this is a
               consultation service. If surgery is needed, we help arrange it
               with a trusted referral facility — we do not perform major
-              operations at Stirling.
+              operations at GoodHope.
             </div>
           </div>
         </div>
@@ -349,7 +349,7 @@ export default function Consultancy() {
                 a: "A referral helps, but it is not required. You can book directly if you have a specific concern or previous records. If you are unsure, book an outpatient consultation first and we will guide you.",
               },
               {
-                q: "Will the consultant perform surgery at Stirling?",
+                q: "Will the consultant perform surgery at GoodHope?",
                 a: "No. The consultancy branch is for assessment, second opinions and planning. If an operation is needed, we explain the options and help arrange it with a trusted referral facility in Busia, Kakamega, Kisumu or Eldoret.",
               },
               {

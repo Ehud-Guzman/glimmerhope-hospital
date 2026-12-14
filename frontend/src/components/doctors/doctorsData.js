@@ -1,4 +1,4 @@
-// Stirling Hospital clinical team — Kenyan names, qualifications and service
+// GoodHope Hospital clinical team — Kenyan names, qualifications and service
 // departments aligned with servicesData.js. Images live in /public/assets/images/doctors/.
 const doctorsData = [
   {
@@ -10,7 +10,7 @@ const doctorsData = [
     qualifications: ["MBChB, University of Nairobi", "MMed Internal Medicine, Moi University"],
     languages: ["English", "Kiswahili"],
     focus: ["Hypertension & diabetes", "Preventive health", "Complex medical cases"],
-    bio: "Dr. Aisha Mwangi leads Stirling's outpatient medicine team. Over the past twelve years she has cared for patients in Busia, Kakamega and Nairobi, and she is known for taking time to explain a diagnosis in plain language. Her clinic focuses on long-term conditions that need consistent follow-up rather than one-off visits.",
+    bio: "Dr. Aisha Mwangi leads GoodHope's outpatient medicine team. Over the past twelve years she has cared for patients in Busia, Kakamega and Nairobi, and she is known for taking time to explain a diagnosis in plain language. Her clinic focuses on long-term conditions that need consistent follow-up rather than one-off visits.",
     education: [
       { year: "2011", title: "MBChB", place: "University of Nairobi" },
       { year: "2016", title: "MMed, Internal Medicine", place: "Moi University" },
@@ -31,7 +31,7 @@ const doctorsData = [
     qualifications: ["MBChB, University of Nairobi", "MMed Paediatrics, University of Nairobi"],
     languages: ["English", "Kiswahili", "Dholuo"],
     focus: ["Newborn care", "Childhood asthma", "Growth & nutrition"],
-    bio: "Dr. John Ouma has spent fifteen years caring for children across western Kenya. He supports Stirling's maternal and child health clinic, reviews growth and development concerns, and works closely with our nurses to keep immunisations on schedule. Parents appreciate his calm, practical approach — especially when a child is unwell at night.",
+    bio: "Dr. John Ouma has spent fifteen years caring for children across western Kenya. He supports GoodHope's maternal and child health clinic, reviews growth and development concerns, and works closely with our nurses to keep immunisations on schedule. Parents appreciate his calm, practical approach — especially when a child is unwell at night.",
     education: [
       { year: "2008", title: "MBChB", place: "University of Nairobi" },
       { year: "2013", title: "MMed, Paediatrics", place: "University of Nairobi" },
@@ -77,7 +77,7 @@ const doctorsData = [
     ],
     languages: ["English", "Kiswahili", "Luhya"],
     focus: ["Diabetes & thyroid care", "Hormonal disorders", "Second opinions"],
-    bio: "Dr. Brian Wekesa leads the new Stirling Specialist Consultancy branch. He has worked in referral hospitals in Eldoret and Nairobi and now runs weekly clinics in Busia for patients with complex diabetes, thyroid and other hormonal conditions. He works alongside your regular clinician, so nothing about your ongoing care is lost between visits.",
+    bio: "Dr. Brian Wekesa leads the new GoodHope Specialist Consultancy branch. He has worked in referral hospitals in Eldoret and Nairobi and now runs weekly clinics in Busia for patients with complex diabetes, thyroid and other hormonal conditions. He works alongside your regular clinician, so nothing about your ongoing care is lost between visits.",
     education: [
       { year: "2006", title: "MBChB", place: "Moi University" },
       { year: "2012", title: "MMed, Internal Medicine", place: "University of Nairobi" },
@@ -98,7 +98,7 @@ const doctorsData = [
     qualifications: ["BDS, University of Nairobi", "Certificate in Paediatric Dentistry, Moi University"],
     languages: ["English", "Kiswahili"],
     focus: ["Preventive dentistry", "Fillings & extractions", "Children's dental care"],
-    bio: "Dr. Lucy Njeri runs Stirling's dental clinic, handling everything from routine check-ups to urgent toothache. She has a gentle approach with nervous patients and children, and she is a strong believer in prevention — most of her consultations end with practical advice that saves families money later.",
+    bio: "Dr. Lucy Njeri runs GoodHope's dental clinic, handling everything from routine check-ups to urgent toothache. She has a gentle approach with nervous patients and children, and she is a strong believer in prevention — most of her consultations end with practical advice that saves families money later.",
     education: [
       { year: "2015", title: "BDS, Dental Surgery", place: "University of Nairobi" },
       { year: "2018", title: "Certificate in Paediatric Dentistry", place: "Moi University" },
@@ -140,7 +140,7 @@ const doctorsData = [
     qualifications: ["BSc Physiotherapy, Kenyatta University", "Certificate in Neurorehabilitation, AIC Kijabe Hospital"],
     languages: ["English", "Kiswahili", "Dholuo"],
     focus: ["Stroke rehabilitation", "Back & joint pain", "Sports injuries"],
-    bio: "Dr. Sophie Awino leads physiotherapy at Stirling. She works with patients recovering from strokes, injuries and long-term joint problems, and builds home exercise plans that fit around work and family life in Busia. Her sessions are practical, encouraging and paced to each patient's ability.",
+    bio: "Dr. Sophie Awino leads physiotherapy at GoodHope. She works with patients recovering from strokes, injuries and long-term joint problems, and builds home exercise plans that fit around work and family life in Busia. Her sessions are practical, encouraging and paced to each patient's ability.",
     education: [
       { year: "2017", title: "BSc, Physiotherapy", place: "Kenyatta University" },
       { year: "2020", title: "Certificate in Neurorehabilitation", place: "AIC Kijabe Hospital" },

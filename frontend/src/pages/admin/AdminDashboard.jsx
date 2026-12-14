@@ -11,7 +11,7 @@ export default function AdminDashboard() {
   const [darkMode, setDarkMode] = useState(false);
   const [primaryColor, setPrimaryColor] = useState("#0D47A1");
   const [logo, setLogo] = useState(null);
-  const [footerText, setFooterText] = useState("© 2026 Stirling Hospital");
+  const [footerText, setFooterText] = useState("© 2026 GoodHope Hospital");
 
   return (
     <div className={darkMode ? "dark flex min-h-screen bg-gray-900" : "flex min-h-screen bg-gray-50"}>

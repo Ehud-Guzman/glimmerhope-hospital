@@ -24,7 +24,7 @@ export default function BrandingSettings({
         const data = await res.json();
         if (data) {
           setPrimaryColor(data.primaryColor || "#0D47A1");
-          setFooterText(data.footerText || "© 2026 Stirling Hospital");
+          setFooterText(data.footerText || "© 2026 GoodHope Hospital");
           if (data.logo) setLogo(data.logo);
         }
       } catch (err) {

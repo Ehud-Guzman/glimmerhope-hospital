@@ -18,7 +18,7 @@ export default {
     },
     extend: {
       colors: {
-        // Stirling brand blue, anchored on #0D47A1
+        // Primary clinical blue, anchored on #0D47A1
         primary: {
           DEFAULT: "#0D47A1",
           50: "#eef5ff",

@@ -60,7 +60,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            From everyday consultations to specialist opinions, Stirling
+            From everyday consultations to specialist opinions, GoodHope
             Hospital cares for families across Busia County — with clear prices,
             honest advice and a team that knows your name.
           </p>
@@ -108,7 +108,7 @@ export default function Hero() {
           <div className="relative overflow-hidden rounded-[2rem] border-[6px] border-white bg-slate-200 shadow-glow">
             <img
               src="/assets/images/patients.jpg"
-              alt="A Stirling Hospital nurse caring for a patient"
+              alt="A GoodHope Hospital nurse caring for a patient"
               className="h-[360px] w-full object-cover sm:h-[460px] lg:h-[520px]"
               loading="eager"
             />
@@ -129,7 +129,7 @@ export default function Hero() {
           <div className="absolute -bottom-8 -left-4 hidden w-44 overflow-hidden rounded-2xl border-4 border-white shadow-card sm:block lg:-left-8">
             <img
               src="/assets/images/doctors.jpg"
-              alt="Stirling Hospital clinicians reviewing a patient file"
+              alt="GoodHope Hospital clinicians reviewing a patient file"
               className="h-32 w-full object-cover"
               loading="lazy"
             />
