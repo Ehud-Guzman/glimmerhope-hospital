@@ -1,6 +1,7 @@
 // src/pages/admin/settings/BrandingSettings.jsx
 import { useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import { API_URL } from "../../../utils/api";
 
 export default function BrandingSettings({
   darkMode,
@@ -11,7 +12,7 @@ export default function BrandingSettings({
   footerText,
   setFooterText,
 }) {
-  const BACKEND_URL = "http://localhost:8080";
+  const BACKEND_URL = API_URL;
   const [logoFile, setLogoFile] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -22,8 +23,8 @@ export default function BrandingSettings({
         const res = await fetch(`${BACKEND_URL}/api/settings/branding`);
         const data = await res.json();
         if (data) {
-          setPrimaryColor(data.primaryColor || "#1D4ED8");
-          setFooterText(data.footerText || "© 2025 Your Company");
+          setPrimaryColor(data.primaryColor || "#0D47A1");
+          setFooterText(data.footerText || "© 2026 Stirling Hospital");
           if (data.logo) setLogo(data.logo);
         }
       } catch (err) {
@@ -32,7 +33,7 @@ export default function BrandingSettings({
       }
     };
     fetchBranding();
-  }, [setPrimaryColor, setFooterText, setLogo]);
+  }, [BACKEND_URL, setPrimaryColor, setFooterText, setLogo]);
 
   const handleLogoUpload = (e) => {
     const file = e.target.files[0];

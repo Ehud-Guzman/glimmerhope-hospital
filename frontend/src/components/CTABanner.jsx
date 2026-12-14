@@ -1,50 +1,91 @@
-import React from "react";
-import { FaPhoneAlt } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Clock,
+  MapPin,
+  MessageCircle,
+  PhoneCall,
+} from "lucide-react";
+import { site } from "../data/site";
 
 export default function CTABanner() {
   return (
-    <section className="py-16 bg-gradient-to-r from-blue-900 via-blue-800 to-blue-700 text-white relative overflow-hidden">
-      {/* Subtle background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          backgroundSize: '120px'
-        }}></div>
-      </div>
+    <section className="px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
+      <div className="container-page relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 px-6 py-12 text-white shadow-glow sm:px-10 sm:py-14 lg:px-14">
+        <div className="pointer-events-none absolute inset-0 bg-dots opacity-50" />
+        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-secondary-400/20 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="text-center md:text-left">
-            <h3 className="text-3xl font-bold mb-3 tracking-tight">Need Immediate Assistance or Wish to Schedule?</h3>
-            <p className="text-blue-100 text-lg max-w-xl">Our dedicated team is available to provide prompt care and convenient appointment booking.</p>
+        <div className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <span className="eyebrow-light">
+              <CalendarCheck className="h-3.5 w-3.5 text-secondary-300" />
+              Here when you need us
+            </span>
+            <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+              Your health should not wait
+              <span className="block text-secondary-300">
+                for a convenient day.
+              </span>
+            </h2>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-primary-100 sm:text-base">
+              Book a visit online, call us, or simply walk in. For urgent
+              problems, our emergency line is answered 24 hours a day.
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link to="/book" className="btn-light">
+                Book an appointment
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a href={site.phoneHref} className="btn-outline-light">
+                <PhoneCall className="h-4 w-4" />
+                {site.phoneDisplay}
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="grid gap-3">
             <a
-              href="tel:+254700123456"
-              className="flex items-center justify-center gap-3 bg-white/10 backdrop-blur-sm hover:bg-white/20 px-6 py-4 rounded-xl transition-all duration-300 border border-white/20 hover:border-white/30 group"
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 transition hover:bg-white/15"
             >
-              <div className="p-2 bg-blue-600 rounded-full group-hover:scale-110 transition-transform">
-                <FaPhoneAlt className="text-white text-sm" />
-              </div>
-              <span className="font-semibold">+254 700 123 456</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#25D366]/20 text-[#4ade80]">
+                <MessageCircle className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-xs text-primary-200">WhatsApp</span>
+                <span className="text-sm font-semibold text-white">
+                  Chat with our front desk
+                </span>
+              </span>
             </a>
 
-            <Link
-              to="/appointments"
-              className="bg-white text-blue-800 px-8 py-4 rounded-xl font-semibold hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2 group"
-            >
-              <span>Book Appointment</span>
-              <svg 
-                className="w-4 h-4 group-hover:translate-x-1 transition-transform" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </Link>
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-400/20 text-secondary-200">
+                <Clock className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-xs text-primary-200">Open hours</span>
+                <span className="text-sm font-semibold text-white">
+                  Mon – Sat · 8:00 AM – 6:00 PM
+                </span>
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white">
+                <MapPin className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-xs text-primary-200">Find us</span>
+                <span className="text-sm font-semibold text-white">
+                  Kisumu–Malaba Road, Busia Town
+                </span>
+              </span>
+            </div>
           </div>
         </div>
       </div>

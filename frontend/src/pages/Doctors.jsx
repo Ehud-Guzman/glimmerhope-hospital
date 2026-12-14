@@ -1,70 +1,124 @@
-import { useState } from "react";
-import DoctorsGrid from "../components/doctors/DoctorsGrid";
+import { useMemo, useState } from "react";
+import { Stethoscope, Users, X } from "lucide-react";
+import PageHero from "../components/PageHero";
 import DoctorFilter from "../components/doctors/DoctorFilter";
-import doctorsData from "../components/doctors/doctorsData";
-
-// Premium additions
 import DoctorDepartmentNav from "../components/doctors/DoctorDepartmentNav";
+import DoctorsGrid from "../components/doctors/DoctorsGrid";
 import DoctorTestimonials from "../components/doctors/DoctorTestimonials";
 import DoctorCTA from "../components/doctors/DoctorCTA";
+import doctorsData from "../components/doctors/doctorsData";
+import { site } from "../data/site";
 
 export default function Doctors() {
-  const [filters, setFilters] = useState({ query: "", department: "" });
-  const [departmentFilter, setDepartmentFilter] = useState("");
+  const [query, setQuery] = useState("");
+  const [department, setDepartment] = useState("");
 
-  // Combine filter query + department nav
-  const filteredDoctors = doctorsData.filter((doc) => {
-    const matchesQuery = doc.name.toLowerCase().includes(filters.query.toLowerCase());
-    const matchesDept = !filters.department && !departmentFilter
-      ? true
-      : filters.department === doc.department || departmentFilter === doc.department;
-    return matchesQuery && matchesDept;
-  });
+  const filteredDoctors = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    return doctorsData.filter((doctor) => {
+      const matchesQuery =
+        !needle ||
+        doctor.name.toLowerCase().includes(needle) ||
+        doctor.specialty.toLowerCase().includes(needle) ||
+        doctor.focus.some((item) => item.toLowerCase().includes(needle));
+      const matchesDepartment =
+        !department || doctor.department === department;
+      return matchesQuery && matchesDepartment;
+    });
+  }, [query, department]);
+
+  const hasFilters = Boolean(query || department);
+
+  const clearFilters = () => {
+    setQuery("");
+    setDepartment("");
+  };
 
   return (
-    <main className="bg-gray-50 min-h-screen">
-      {/* ===== Header ===== */}
-      <section className="text-center py-20 sm:py-28">
-        <h1 className="text-5xl sm:text-6xl font-bold text-blue-900 mb-4">
-          Meet Our Doctors
-        </h1>
-       <p className="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-  Highly skilled and compassionate specialists dedicated to providing the best care for you and your loved ones.
-</p>
+    <main className="bg-slate-50">
+      <PageHero
+        section="Our team"
+        eyebrow={
+          <>
+            <Users className="h-3.5 w-3.5" />
+            Clinicians & consultants
+          </>
+        }
+        title="Experienced clinicians. Familiar faces."
+        description="Qualified in Kenya, experienced across the region, and rooted in Busia. Meet the people who will look after you and your family."
+      >
+        <div className="flex flex-wrap gap-2 text-xs text-slate-600">
+          <span className="rounded-full bg-white px-3.5 py-2 font-medium shadow-sm ring-1 ring-slate-200">
+            {doctorsData.length} clinicians
+          </span>
+          <span className="flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 font-medium shadow-sm ring-1 ring-slate-200">
+            <Stethoscope className="h-3.5 w-3.5 text-primary-700" />
+            Outpatient & specialist care
+          </span>
+          <a
+            href={site.phoneHref}
+            className="rounded-full bg-white px-3.5 py-2 font-semibold shadow-sm ring-1 ring-slate-200 transition hover:text-primary-800"
+          >
+            Call {site.phoneDisplay}
+          </a>
+        </div>
+      </PageHero>
 
-      </section>
+      <section className="section bg-white">
+        <div className="container-page">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5">
+            <DoctorFilter
+              query={query}
+              department={department}
+              onFilterChange={({ query: nextQuery, department: nextDepartment }) => {
+                setQuery(nextQuery);
+                setDepartment(nextDepartment);
+              }}
+            />
+          </div>
 
-      {/* ===== Filter Section ===== */}
-      <section className="max-w-5xl mx-auto px-6 sm:px-12 mb-8 sm:mb-12">
-        <DoctorFilter onFilterChange={setFilters} />
-      </section>
+          <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <DoctorDepartmentNav onFilter={setDepartment} active={department} />
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-primary-800"
+              >
+                <X className="h-3.5 w-3.5" />
+                Clear filters
+              </button>
+            )}
+          </div>
 
-      {/* ===== Department Quick Nav ===== */}
-      <section className="max-w-5xl mx-auto px-6 sm:px-12 mb-12">
-        <DoctorDepartmentNav onFilter={setDepartmentFilter} />
-      </section>
-
-      {/* ===== Doctors Grid ===== */}
-      <section className="max-w-6xl mx-auto px-6 sm:px-12 lg:px-20 mb-16">
-        {filteredDoctors.length > 0 ? (
-          <DoctorsGrid doctors={filteredDoctors} showHeader={false} />
-        ) : (
-          <p className="text-center text-gray-500 text-lg py-12">
-            No doctors found matching your criteria 😔
+          <p className="mt-8 text-sm text-slate-500">
+            Showing{" "}
+            <span className="font-semibold text-slate-900">
+              {filteredDoctors.length}
+            </span>{" "}
+            of {doctorsData.length} clinicians
+            {department && (
+              <>
+                {" "}
+                in <span className="font-medium text-slate-700">{department}</span>
+              </>
+            )}
           </p>
-        )}
+
+          <div className="mt-4">
+            <DoctorsGrid doctors={filteredDoctors} />
+          </div>
+        </div>
       </section>
 
-      {/* ===== Testimonials ===== */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className="max-w-5xl mx-auto px-6 sm:px-12">
+      <section className="section bg-slate-50">
+        <div className="container-page">
           <DoctorTestimonials />
         </div>
       </section>
 
-      {/* ===== CTA Section ===== */}
-      <section className="bg-blue-50 py-20 sm:py-28">
-        <div className="max-w-5xl mx-auto px-6 sm:px-12">
+      <section className="pb-16 sm:pb-20">
+        <div className="container-page">
           <DoctorCTA />
         </div>
       </section>

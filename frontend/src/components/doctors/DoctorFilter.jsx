@@ -1,57 +1,56 @@
-import { Search, Filter } from "lucide-react";
-import { useState } from "react";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { services } from "../../data/servicesData";
 
-export default function DoctorFilter({ onFilterChange }) {
-  const [query, setQuery] = useState("");
-  const [department, setDepartment] = useState("");
-
-  // 🔄 Whenever filters change, notify parent
-  const handleChange = (newQuery, newDepartment) => {
-    if (onFilterChange) {
-      onFilterChange({
-        query: newQuery !== undefined ? newQuery : query,
-        department: newDepartment !== undefined ? newDepartment : department,
-      });
-    }
+export default function DoctorFilter({
+  onFilterChange,
+  department = "",
+  query = "",
+}) {
+  const notify = (nextQuery, nextDepartment) => {
+    onFilterChange?.({ query: nextQuery, department: nextDepartment });
   };
 
   return (
-    <div className="flex flex-col sm:flex-row justify-center items-center gap-6 max-w-4xl mx-auto px-6">
-      {/* Search */}
-      <div className="relative w-full sm:w-1/2">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+    <div className="grid gap-3 sm:grid-cols-[1.4fr_1fr]">
+      <div className="relative">
+        <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <input
-          type="text"
-          placeholder="Search doctor by name..."
+          type="search"
           value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            handleChange(e.target.value, undefined);
-          }}
-          className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all"
+          onChange={(event) => notify(event.target.value, department)}
+          placeholder="Search by name or specialty…"
+          aria-label="Search clinicians"
+          className="input pl-11"
         />
+        {query && (
+          <button
+            type="button"
+            onClick={() => notify("", department)}
+            aria-label="Clear search"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        )}
       </div>
 
-      {/* Department filter */}
-      <div className="relative w-full sm:w-1/3">
-        <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
+      <div className="relative">
+        <SlidersHorizontal className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <select
           value={department}
-          onChange={(e) => {
-            setDepartment(e.target.value);
-            handleChange(undefined, e.target.value);
-          }}
-          className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all appearance-none"
+          onChange={(event) => notify(query, event.target.value)}
+          aria-label="Filter by service"
+          className="input appearance-none pl-11 pr-10"
         >
-          <option value="">All Departments</option>
-          <option value="Cardiology">Cardiology</option>
-          <option value="Neurology">Neurology</option>
-          <option value="Pediatrics">Pediatrics</option>
-          <option value="Orthopedics">Orthopedics</option>
-          <option value="Gynecology">Gynecology</option>
-          <option value="Surgery">Surgery</option>
+          <option value="">All services</option>
+          {services.map((service) => (
+            <option key={service.slug} value={service.name}>
+              {service.name}
+            </option>
+          ))}
         </select>
       </div>
     </div>
   );
 }
+

@@ -9,9 +9,9 @@ export default function AdminDashboard() {
 
   // Global theme + branding
   const [darkMode, setDarkMode] = useState(false);
-  const [primaryColor, setPrimaryColor] = useState("#1D4ED8");
+  const [primaryColor, setPrimaryColor] = useState("#0D47A1");
   const [logo, setLogo] = useState(null);
-  const [footerText, setFooterText] = useState("© 2025 Your Company");
+  const [footerText, setFooterText] = useState("© 2026 Stirling Hospital");
 
   return (
     <div className={darkMode ? "dark flex min-h-screen bg-gray-900" : "flex min-h-screen bg-gray-50"}>

@@ -1,41 +1,61 @@
+import { Quote, Star } from "lucide-react";
+
 const testimonials = [
   {
-    patient: "Jane Mwangi",
-    text: "Dr. Sarah Okello made my heart check-up stress-free and thorough. Highly recommended!",
-    doctor: "Dr. Sarah Okello",
+    patient: "Mary Nafula",
+    location: "Marachi",
+    text: "Dr. Aisha has looked after my blood pressure for two years. She explains my results and never makes me feel like a number.",
+    doctor: "Dr. Aisha Mwangi",
   },
   {
-    patient: "Paul Otieno",
-    text: "Dr. Michael Otieno explained my neurological condition in a way I could easily understand.",
-    doctor: "Dr. Michael Otieno",
+    patient: "Peter Wanyonyi",
+    location: "Malaba",
+    text: "I saw the consultant here in Busia instead of travelling to Kisumu. He had read my file before I sat down. That made a difference.",
+    doctor: "Dr. Brian Wekesa",
   },
   {
-    patient: "Faith Njeri",
-    text: "The pediatric team was caring and professional. My daughter felt comfortable the whole time.",
-    doctor: "Dr. Anita Naliaka",
+    patient: "Grace Ochieng",
+    location: "Nambale",
+    text: "The nurses in the child clinic are patient with my baby and answer all my first-time-mother questions.",
+    doctor: "Dr. John Ouma",
   },
 ];
 
 export default function DoctorTestimonials() {
   return (
-    <section className="py-20 bg-blue-50">
-      <div className="max-w-6xl mx-auto px-6 sm:px-12 lg:px-20">
-        <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
-          What Our Patients Say
-        </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((t, i) => (
-            <div
-              key={i}
-              className="bg-white p-6 rounded-2xl shadow-lg hover:shadow-2xl transition"
-            >
-              <p className="text-gray-700 mb-4">"{t.text}"</p>
-              <p className="text-blue-600 font-semibold">{t.patient}</p>
-              <p className="text-gray-500 text-sm">{t.doctor}</p>
-            </div>
-          ))}
+    <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span className="eyebrow">Patient feedback</span>
+          <h2 className="section-title mt-4">What patients tell us.</h2>
         </div>
+        <p className="flex items-center gap-2 text-sm font-medium text-slate-500">
+          <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+          4.8 average across our clinical team
+        </p>
       </div>
-    </section>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        {testimonials.map((testimonial) => (
+          <figure
+            key={testimonial.patient}
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+          >
+            <Quote className="h-5 w-5 text-primary-200" />
+            <blockquote className="mt-3 text-sm leading-relaxed text-slate-600">
+              &ldquo;{testimonial.text}&rdquo;
+            </blockquote>
+            <figcaption className="mt-4 border-t border-slate-100 pt-3">
+              <p className="text-sm font-bold text-slate-900">
+                {testimonial.patient}
+              </p>
+              <p className="text-xs text-slate-500">
+                {testimonial.location} · {testimonial.doctor}
+              </p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
   );
 }

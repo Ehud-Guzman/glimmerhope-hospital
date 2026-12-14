@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import { API_URL } from "../../../utils/api";
 
-export default function NotificationsSettings({ darkMode }) {
-  const BACKEND_URL = "http://localhost:8080";
+export default function NotificationsSettings() {
+  const BACKEND_URL = API_URL;
   const [emailReminders, setEmailReminders] = useState(true);
   const [smsReminders, setSmsReminders] = useState(false);
   const [reminderTime, setReminderTime] = useState(24);
@@ -23,7 +24,7 @@ export default function NotificationsSettings({ darkMode }) {
       }
     };
     fetchNotifications();
-  }, []);
+  }, [BACKEND_URL]);
 
   const handleSave = async () => {
     setLoading(true);

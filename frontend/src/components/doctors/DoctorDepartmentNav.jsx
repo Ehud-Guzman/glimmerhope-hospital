@@ -1,44 +1,35 @@
-import { useState } from "react";
+import { services } from "../../data/servicesData";
 
-const departments = [
-  "Cardiology",
-  "Neurology",
-  "Pediatrics",
-  "Orthopedics",
-  "Gynecology",
-  "Surgery",
-];
-
-export default function DoctorDepartmentNav({ onFilter }) {
-  const [active, setActive] = useState("");
+export default function DoctorDepartmentNav({ onFilter, active = "" }) {
+  const options = services.map((service) => service.name);
 
   return (
-    <div className="flex flex-wrap justify-center gap-4 mb-12">
-      {departments.map((dept) => (
+    <div className="flex flex-wrap gap-2">
+      <button
+        type="button"
+        onClick={() => onFilter("")}
+        className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+          active === ""
+            ? "bg-primary-900 text-white shadow-soft"
+            : "border border-slate-200 bg-white text-slate-600 hover:border-primary-200 hover:text-primary-800"
+        }`}
+      >
+        All clinicians
+      </button>
+      {options.map((option) => (
         <button
-          key={dept}
-          onClick={() => {
-            setActive(dept);
-            onFilter(dept); // triggers filtering in DoctorsGrid
-          }}
-          className={`px-5 py-2 rounded-full font-medium transition ${
-            active === dept
-              ? "bg-blue-600 text-white shadow-lg"
-              : "bg-white text-blue-600 border border-blue-200 hover:bg-blue-50"
+          key={option}
+          type="button"
+          onClick={() => onFilter(option)}
+          className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+            active === option
+              ? "bg-primary-900 text-white shadow-soft"
+              : "border border-slate-200 bg-white text-slate-600 hover:border-primary-200 hover:text-primary-800"
           }`}
         >
-          {dept}
+          {option}
         </button>
       ))}
-      <button
-        onClick={() => {
-          setActive("");
-          onFilter(""); // reset filter
-        }}
-        className="px-5 py-2 rounded-full font-medium bg-gray-100 text-gray-700 hover:bg-gray-200"
-      >
-        All
-      </button>
     </div>
   );
 }

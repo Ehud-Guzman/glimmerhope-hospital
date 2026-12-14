@@ -1,65 +1,108 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { Clock, MapPin, Menu, PhoneCall, X } from "lucide-react";
 import DesktopMenu from "./navbar/DesktopMenu";
 import MobileMenu from "./navbar/MobileMenu";
-
-// Make sure ACTIVE_TIER comes from your config
+import Logo from "./Logo";
+import { site } from "../data/site";
 import { ACTIVE_TIER } from "../../config";
 
-export default function Navbar({ enabledFeatures }) {
+export default function Navbar({ enabledFeatures = {} }) {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
 
   return (
-    <nav className="bg-gradient-to-r from-teal-800 via-teal-700 to-teal-800 text-white shadow-lg sticky top-0 z-50">
-      <div className="container mx-auto flex justify-between items-center px-4 py-3">
-        {/* Logo - Hospital/Healthcare Theme */}
-        <Link to="/" className="flex items-center group">
-          <div className="relative flex items-center justify-center w-11 h-11 bg-white rounded-lg mr-3 shadow-md transform transition-transform group-hover:scale-105">
-            {/* Cross/Hospital symbol */}
-            <div className="absolute w-6 h-1.5 bg-teal-600 rounded-full"></div>
-            <div className="absolute w-1.5 h-6 bg-teal-600 rounded-full"></div>
-            {/* Subtle heartbeat pulse effect */}
-            <div className="absolute inset-0 rounded-lg animate-pulse bg-teal-100 opacity-20"></div>
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xl font-bold leading-tight tracking-wide text-white">
-              Glimmer<span className="text-teal-200">Hope</span>
+    <header className="sticky top-0 z-50">
+      {/* Utility bar */}
+      <div className="hidden bg-slate-950 text-slate-300 md:block">
+        <div className="container-page flex items-center justify-between gap-6 py-2 text-[11px]">
+          <div className="flex items-center gap-5">
+            <span className="flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-primary-300" />
+              {site.address.line1}, {site.address.line2}
             </span>
-            <span className="text-xs text-teal-200/80 font-medium tracking-wider">
-              Compassion • Care • Healing
+            <span className="hidden items-center gap-1.5 sm:flex">
+              <Clock className="h-3.5 w-3.5 text-primary-300" />
+              {site.shortHours}
             </span>
           </div>
-        </Link>
-
-        {/* Desktop Menu */}
-        <DesktopMenu enabledFeatures={enabledFeatures} activeTier={ACTIVE_TIER} />
-
-        {/* Mobile Hamburger */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden focus:outline-none text-white p-2 hover:bg-teal-700 rounded-lg transition-colors"
-          aria-label="Toggle menu"
-        >
-          {open ? (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
+          <div className="flex items-center gap-4">
+            <a
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-white"
+            >
+              WhatsApp us
+            </a>
+            <span className="h-3 w-px bg-white/15" />
+            <a
+              href={site.emergencyHref}
+              className="flex items-center gap-1.5 font-semibold text-red-300 transition hover:text-red-200"
+            >
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-red-400" />
+              </span>
+              24/7 emergency · {site.emergencyDisplay}
+            </a>
+          </div>
+        </div>
       </div>
 
-      {/* Mobile Menu */}
-      {open && (
-        <MobileMenu
-          enabledFeatures={enabledFeatures}
-          activeTier={ACTIVE_TIER}
-          closeMenu={() => setOpen(false)}
-        />
-      )}
-    </nav>
+      {/* Main navigation */}
+      <nav className="border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[76px]">
+          <Logo onClick={() => setOpen(false)} />
+
+          <DesktopMenu
+            enabledFeatures={enabledFeatures}
+            activeTier={ACTIVE_TIER}
+          />
+
+          <div className="flex items-center gap-1.5 lg:hidden">
+            <a
+              href={site.emergencyHref}
+              aria-label="Call the emergency line"
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-red-50 text-red-600 transition hover:bg-red-100"
+            >
+              <PhoneCall className="h-4 w-4" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen((value) => !value)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-800 transition hover:bg-slate-200"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {open && (
+          <MobileMenu
+            enabledFeatures={enabledFeatures}
+            activeTier={ACTIVE_TIER}
+            closeMenu={() => setOpen(false)}
+          />
+        )}
+      </nav>
+    </header>
   );
 }
+

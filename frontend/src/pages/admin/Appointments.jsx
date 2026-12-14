@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import AppointmentsFilters from "../admin/components/AppointmentsFilters";
 import AppointmentsTable from "../admin/components/AppointmentsTable";
+import { listAppointments } from "../../utils/api";
 
 export default function Appointments() {
   const [appointments, setAppointments] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [demoMode, setDemoMode] = useState(false);
 
   // Filters state
   const [statusFilter, setStatusFilter] = useState("all");
@@ -22,29 +24,25 @@ export default function Appointments() {
     return () => clearTimeout(handler);
   }, [searchQuery]);
 
-  // Fetch appointments from backend
-  const fetchAppointments = () => {
+  // Fetch appointments (falls back to locally saved demo requests if offline)
+  const fetchAppointments = async () => {
     setLoading(true);
-    let url = "http://localhost:8080/api/appointments";
-    const params = new URLSearchParams();
-
-    // Basic filters
-    if (statusFilter !== "all") params.append("status", statusFilter);
-    if (doctorFilter !== "all") params.append("doctor", doctorFilter);
-    if (debouncedQuery.trim()) params.append("q", debouncedQuery.trim());
-
-    // Advanced filters
-    if (selectedDoctors.length) params.append("doctors", selectedDoctors.join(","));
-    if (dateRange.start) params.append("start", dateRange.start);
-    if (dateRange.end) params.append("end", dateRange.end);
-
-    if ([...params].length) url += `?${params.toString()}`;
-
-    fetch(url)
-      .then((res) => res.json())
-      .then((data) => setAppointments(data.appointments || []))
-      .catch((err) => console.error("Fetch error:", err))
-      .finally(() => setLoading(false));
+    try {
+      const { appointments: data, demo } = await listAppointments({
+        status: statusFilter,
+        doctor: doctorFilter,
+        q: debouncedQuery.trim(),
+        doctors: selectedDoctors.join(","),
+        start: dateRange.start || "",
+        end: dateRange.end || "",
+      });
+      setAppointments(data);
+      setDemoMode(demo);
+    } catch (error) {
+      console.error("Fetch error:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -54,6 +52,17 @@ export default function Appointments() {
 
   return (
     <div className="overflow-x-auto p-6">
+      {demoMode && (
+        <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-800">
+          <span className="font-bold">Demo mode:</span>
+          <span>
+            The hospital API is not reachable, so this table is showing requests
+            saved in this browser. In production these come from the live
+            appointment database.
+          </span>
+        </div>
+      )}
+
       <AppointmentsFilters
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
@@ -84,3 +93,4 @@ export default function Appointments() {
     </div>
   );
 }
+

@@ -1,28 +1,37 @@
+import { SearchX } from "lucide-react";
 import DoctorCard from "./DoctorCard";
 import doctorsData from "./doctorsData";
 
-export default function DoctorsGrid({ doctors = doctorsData, showHeader = true }) {
-  return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-6 sm:px-12 lg:px-20">
-        {showHeader && (
-          <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
-            Meet Our Specialists
-          </h2>
-        )}
-
-        {doctors.length === 0 ? (
-          <p className="text-center text-gray-500 text-lg">
-            😔 No doctors found. Try adjusting your filters.
-          </p>
-        ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
-            {doctors.map((doc, i) => (
-              <DoctorCard key={i} doctor={doc} />
-            ))}
-          </div>
-        )}
+export default function DoctorsGrid({ doctors = doctorsData, showHeader = false }) {
+  if (doctors.length === 0) {
+    return (
+      <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
+          <SearchX className="h-6 w-6" />
+        </span>
+        <p className="mt-4 font-display text-lg font-bold text-slate-900">
+          No clinicians match those filters
+        </p>
+        <p className="mt-1 text-sm text-slate-500">
+          Try another service or clear the search. You can also call us and we
+          will point you to the right person.
+        </p>
       </div>
-    </section>
+    );
+  }
+
+  return (
+    <div>
+      {showHeader && (
+        <h2 className="mb-8 font-display text-2xl font-bold text-slate-950">
+          Meet our clinicians
+        </h2>
+      )}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {doctors.map((doctor) => (
+          <DoctorCard key={doctor.name} doctor={doctor} />
+        ))}
+      </div>
+    </div>
   );
 }

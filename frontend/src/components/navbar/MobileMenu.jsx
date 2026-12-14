@@ -1,60 +1,120 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import DepartmentsDropdown from "./DepartmentsDropdown";
+import {
+  CalendarCheck,
+  ChevronDown,
+  Clock,
+  MapPin,
+  MessageCircle,
+  PhoneCall,
+} from "lucide-react";
+import ServicesDropdown from "./ServicesDropdown";
 import { navItems } from "./navItems";
+import { site } from "../../data/site";
 
-export default function MobileMenu({ enabledFeatures, activeTier, closeMenu }) {
-  const [deptOpen, setDeptOpen] = useState(false);
-  const location = useLocation();
+export default function MobileMenu({ enabledFeatures = {}, activeTier, closeMenu }) {
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const { pathname } = useLocation();
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (item) =>
+    item.path === "/" ? pathname === "/" : pathname.startsWith(item.path);
+
+  const visibleItems = navItems.filter(
+    (item) =>
+      enabledFeatures[item.feature] &&
+      (!item.adminOnly || activeTier === "admin")
+  );
 
   return (
-    <div className="md:hidden bg-blue-900 px-6 pb-4 pt-2">
-      <ul className="flex flex-col gap-4 font-medium">
-        {navItems
-          .filter(item => enabledFeatures[item.feature] && (!item.adminOnly || activeTier === "admin"))
-          .map(item =>
-            item.hasDropdown ? (
-              <li key={item.name}>
-                <button
-                  onClick={() => setDeptOpen(!deptOpen)}
-                  className="flex items-center py-2 w-full text-white hover:text-blue-200 transition focus:outline-none"
-                >
-                  <item.icon className="h-5 w-5 mr-2" />
-                  {item.name}
-                  <span className={`ml-auto transform transition-transform ${deptOpen ? "rotate-180" : ""}`}>▼</span>
-                </button>
-                {deptOpen && <DepartmentsDropdown closeMenu={() => { setDeptOpen(false); closeMenu(); }} />}
-              </li>
-            ) : (
-              <li key={item.name}>
-                <Link
-                  to={item.path}
-                  className={`flex items-center py-2 ${isActive(item.path) ? "text-blue-200" : "text-white"} hover:text-blue-200 transition`}
-                  onClick={closeMenu}
-                >
-                  <item.icon className="h-5 w-5 mr-2" />
-                  {item.name}
-                </Link>
-              </li>
-            )
-          )}
-
-        {/* CTA buttons */}
-        <li className="pt-4 border-t border-blue-700 mt-2 flex flex-col gap-2">
-          {enabledFeatures.appointments && (
-            <Link
-              to="/book"
-              className="block bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 px-4 rounded-lg text-center"
-              onClick={closeMenu}
-            >
-              {enabledFeatures.appointments === "full" ? "Book Appointment" : "Request Appointment"}
-            </Link>
-          )}
-         
-        </li>
+    <div
+      id="mobile-menu"
+      className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-8 pt-4 lg:hidden"
+    >
+      <ul className="flex flex-col gap-1">
+        {visibleItems.map((item) =>
+          item.hasDropdown ? (
+            <li key={item.name}>
+              <button
+                type="button"
+                onClick={() => setServicesOpen((value) => !value)}
+                aria-expanded={servicesOpen}
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${
+                  isActive(item)
+                    ? "bg-primary-50 text-primary-800"
+                    : "text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                <item.icon className="h-5 w-5 text-primary-700" />
+                {item.name}
+                <ChevronDown
+                  className={`ml-auto h-4 w-4 text-slate-400 transition-transform ${
+                    servicesOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+              {servicesOpen && (
+                <ServicesDropdown variant="mobile" closeMenu={closeMenu} />
+              )}
+            </li>
+          ) : (
+            <li key={item.name}>
+              <Link
+                to={item.path}
+                onClick={closeMenu}
+                className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${
+                  isActive(item)
+                    ? "bg-primary-50 text-primary-800"
+                    : "text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                <item.icon className="h-5 w-5 text-primary-700" />
+                {item.name}
+                {item.badge && (
+                  <span className="ml-auto rounded-full bg-secondary-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-secondary-800">
+                    {item.badge}
+                  </span>
+                )}
+              </Link>
+            </li>
+          )
+        )}
       </ul>
+
+      <div className="mt-4 grid gap-2">
+        {enabledFeatures.appointments && (
+          <Link to="/book" onClick={closeMenu} className="btn-primary w-full">
+            <CalendarCheck className="h-4 w-4" />
+            Book an appointment
+          </Link>
+        )}
+        <div className="grid grid-cols-2 gap-2">
+          <a href={site.phoneHref} className="btn-secondary !px-4">
+            <PhoneCall className="h-4 w-4" />
+            Call us
+          </a>
+          <a
+            href={site.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary !px-4"
+          >
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div className="mt-5 space-y-2 rounded-2xl bg-slate-50 p-4 text-xs text-slate-600">
+        <p className="flex items-start gap-2">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-700" />
+          {site.address.line1}, {site.address.line2}
+        </p>
+        <p className="flex items-start gap-2">
+          <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary-700" />
+          {site.shortHours} · Emergency 24/7
+        </p>
+      </div>
     </div>
   );
 }
+

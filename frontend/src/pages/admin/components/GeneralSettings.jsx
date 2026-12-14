@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import { API_URL } from "../../../utils/api";
 
 export default function GeneralSettings({ darkMode, setDarkMode }) {
-  const BACKEND_URL = "http://localhost:8080";
+  const BACKEND_URL = API_URL;
 
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [retentionDays, setRetentionDays] = useState(30);
@@ -24,7 +25,7 @@ export default function GeneralSettings({ darkMode, setDarkMode }) {
       }
     };
     fetchSettings();
-  }, [setDarkMode]);
+  }, [BACKEND_URL, setDarkMode]);
 
   const handleSave = async () => {
     if (retentionDays < 0) return toast.error("Retention days cannot be negative");

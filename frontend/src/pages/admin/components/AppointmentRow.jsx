@@ -1,30 +1,31 @@
 import StatusBadge from "./StatusBadge";
 import highlightMatch from "../../../utils/highlightMatch";
+import {
+  deleteAppointment,
+  updateAppointmentStatus,
+} from "../../../utils/api";
 
 export default function AppointmentRow({ appointment, index, setAppointments, searchQuery }) {
   const { _id, name, email, department, doctor, datetime, status } = appointment;
 
   const updateStatus = async (newStatus) => {
+    const previousStatus = status;
     setAppointments(prev => prev.map(a => (a._id === _id ? { ...a, status: newStatus } : a)));
 
     try {
-      const res = await fetch(`http://localhost:8080/api/appointments/${_id}/status`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status: newStatus }),
-      });
-      if (!res.ok) throw new Error("Failed to update status");
+      await updateAppointmentStatus(_id, newStatus);
     } catch (err) {
       console.error("Update status error:", err);
-      setAppointments(prev => prev.map(a => (a._id === _id ? { ...a, status } : a)));
+      setAppointments(prev =>
+        prev.map(a => (a._id === _id ? { ...a, status: previousStatus } : a))
+      );
     }
   };
 
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this appointment?")) return;
     try {
-      const res = await fetch(`http://localhost:8080/api/appointments/${_id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Failed to delete appointment");
+      await deleteAppointment(_id);
       setAppointments(prev => prev.filter(a => a._id !== _id));
     } catch (err) {
       console.error("Delete error:", err);
