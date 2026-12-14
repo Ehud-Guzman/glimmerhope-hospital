@@ -1,5 +1,5 @@
 // Central brand + contact details for GoodHope Hospital, Busia.
-// Update this file when the client supplies real phone numbers, email or socials.
+// Demo contact details point to GlimmerInk until a client supplies their own.
 
 export const site = {
   name: "GoodHope Hospital",
@@ -10,15 +10,15 @@ export const site = {
   description:
     "An outpatient-focused hospital in Busia Town offering general medicine, maternal & child health, dental, laboratory, pharmacy and physiotherapy services — plus a new specialist consultancy branch.",
 
-  phoneDisplay: "+254 700 123 456",
-  phoneHref: "tel:+254700123456",
-  emergencyDisplay: "+254 700 123 456",
-  emergencyHref: "tel:+254700123456",
-  whatsappNumber: "254700123456",
+  phoneDisplay: "+254 746 527 253",
+  phoneHref: "tel:+254746527253",
+  emergencyDisplay: "+254 746 527 253",
+  emergencyHref: "tel:+254746527253",
+  whatsappNumber: "254746527253",
   whatsappHref:
-    "https://wa.me/254700123456?text=Hello%20GoodHope%20Hospital%2C%20I%27d%20like%20to%20make%20an%20enquiry.",
-  email: "info@goodhopehospital.co.ke",
-  consultancyEmail: "consultancy@goodhopehospital.co.ke",
+    "https://wa.me/254746527253?text=Hello%20GlimmerInk%2C%20I%27d%20like%20to%20ask%20about%20the%20GoodHope%20hospital%20demo.",
+  email: "nyamuehud@gmail.com",
+  consultancyEmail: "nyamuehud@gmail.com",
 
   address: {
     line1: "Kisumu–Malaba Road, Busia Town",
@@ -48,9 +48,16 @@ export const site = {
   emergencyNote: "24/7 ambulance & urgent care",
 
   socials: [
-    { label: "Facebook", href: "https://facebook.com", icon: "facebook" },
-    { label: "Instagram", href: "https://instagram.com", icon: "instagram" },
-    { label: "LinkedIn", href: "https://linkedin.com", icon: "linkedin" },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/glimmerink.creations",
+      icon: "instagram",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/glimmerink",
+      icon: "linkedin",
+    },
   ],
 
   stats: [

@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
 import { FaCalendarCheck, FaCog, FaUserCircle } from "react-icons/fa";
+import { site } from "../../../data/site";
 
 export default function Sidebar({ active, setActive }) {
   const links = [
@@ -51,7 +51,7 @@ export default function Sidebar({ active, setActive }) {
               Front desk
             </p>
             <p className="truncate text-xs text-gray-500 dark:text-gray-300">
-              info@goodhopehospital.co.ke
+              {site.email}
             </p>
           </div>
         </div>
